@@ -1,0 +1,84 @@
+{
+ "start": "prices",
+ "states": {
+  "prices": {
+   "image": "prices.png",
+   "on": [
+    {
+     "do": "scroll",
+     "box": [
+      0,
+      84,
+      1920,
+      1032
+     ],
+     "to": "prices_down",
+     "delay_ms": 60
+    }
+   ]
+  },
+  "prices_down": {
+   "image": "prices_down.png",
+   "on": [
+    {
+     "do": "scroll",
+     "box": [
+      0,
+      84,
+      1920,
+      1032
+     ],
+     "to": "prices",
+     "delay_ms": 60
+    }
+   ]
+  },
+  "taskmgr": {
+   "image": "taskmgr.png",
+   "admin": true,
+   "admin_box": [
+    520,
+    120,
+    1400,
+    800
+   ],
+   "on": [
+    {
+     "do": "click",
+     "box": [
+      88.4,
+      46.5,
+      1588.4,
+      76.5
+     ],
+     "to": "browser"
+    }
+   ]
+  },
+  "browser": {
+   "image": "browser.png",
+   "on": [
+    {
+     "do": "type_text",
+     "text": "bing",
+     "to": "browser_bing_url",
+     "delay_ms": 40
+    }
+   ]
+  },
+  "browser_bing_url": {
+   "image": "browser_bing_url.png",
+   "on": [
+    {
+     "do": "hotkey",
+     "text": "^enter$",
+     "to": "bing",
+     "delay_ms": 500
+    }
+   ]
+  },
+  "bing": {
+   "image": "bing.png"
+  }
+ }
+}

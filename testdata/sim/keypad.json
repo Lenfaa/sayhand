@@ -1,0 +1,126 @@
+{
+ "start": "k0",
+ "states": {
+  "k0": {
+   "image": "k0.png",
+   "on": [
+    {
+     "do": "click",
+     "box": [
+      1100,
+      380,
+      1300,
+      490
+     ],
+     "to": "k1",
+     "delay_ms": 15
+    }
+   ]
+  },
+  "k1": {
+   "image": "k1.png",
+   "on": [
+    {
+     "do": "click",
+     "box": [
+      640,
+      380,
+      840,
+      490
+     ],
+     "to": "k2",
+     "delay_ms": 15
+    }
+   ]
+  },
+  "k2": {
+   "image": "k2.png",
+   "on": [
+    {
+     "do": "click",
+     "box": [
+      1100,
+      520,
+      1300,
+      630
+     ],
+     "to": "k3",
+     "delay_ms": 15
+    }
+   ]
+  },
+  "k3": {
+   "image": "k3.png",
+   "on": [
+    {
+     "do": "click",
+     "box": [
+      870,
+      380,
+      1070,
+      490
+     ],
+     "to": "k4",
+     "delay_ms": 15
+    }
+   ]
+  },
+  "k4": {
+   "image": "k4.png",
+   "on": [
+    {
+     "do": "click",
+     "box": [
+      870,
+      520,
+      1070,
+      630
+     ],
+     "to": "k5",
+     "delay_ms": 15
+    }
+   ]
+  },
+  "k5": {
+   "image": "k5.png",
+   "on": [
+    {
+     "do": "click",
+     "box": [
+      640,
+      520,
+      840,
+      630
+     ],
+     "to": "k6",
+     "delay_ms": 15
+    }
+   ]
+  },
+  "k6": {
+   "image": "k6.png",
+   "on": [
+    {
+     "do": "type_text",
+     "text": "^收到$",
+     "to": "k7",
+     "delay_ms": 15
+    }
+   ]
+  },
+  "k7": {
+   "image": "k7.png",
+   "on": [
+    {
+     "do": "hotkey",
+     "text": "^enter$",
+     "to": "k_ok"
+    }
+   ]
+  },
+  "k_ok": {
+   "image": "k_ok.png",
+   "on": []
+  }
+ }
+}

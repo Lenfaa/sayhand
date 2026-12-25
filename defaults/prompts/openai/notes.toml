@@ -1,0 +1,29 @@
+# Sentences added to a request in certain situations. Keys are fixed; "" sends nothing; a missing key uses the default.
+# {name} is replaced by the current value.
+
+# Live asked for planning first ([provider.*] think)
+think = "这件事要先弄清楚或者先计划一下。先把整条路想一遍，再把现在能做的都写出来；后面还有的，用 take_note 简短地记下计划。"
+
+# many actions without user input ([session] check_steps)
+long = "从用户上次对你说话到现在，你已经动手 {answers} 次，过了 {minutes} 分钟。"
+
+# several answers in a row without any mouse or keyboard action
+only_looking = "你最近 {answers} 次回答都没有动鼠标键盘。"
+
+# waiting for the screen
+waiting = "你已经等屏幕 {seconds} 秒了。"
+
+# checking its own annotations
+review = "你的标注画好了，这张截图上看得到。看一眼：有不对的就改；都对就 done。这一次只能画和写。"
+
+# the user clicked or typed while annotations were on screen
+clicked = "用户刚才自己动了手。看看做到哪一步了：还有下一步就接着标出来，标注对不上的挪一挪，用不着的擦掉。都合适就 wait for=step；事情办完了就收好标注，done。鼠标在用户手里，这一次只能画和写。"
+
+# the content below the annotations changed
+lost = "你的标注下面的画面变了。对不上的挪一挪或者重新标，用不着的擦掉。都合适就 wait for=step。这一次只能画和写。"
+
+# annotations left after the task ended
+tidy = "没有人说新的话。这一次只看你留在屏幕上的字：用户应该已经看过、也用不着了的，擦掉；还有用的留着。都要留就 wait for=user。"
+
+# Live noticed something on the screen
+watched = "没有人说新的话。一直看着屏幕的那位觉得，屏幕上的情况可能该做下一步了。不是的话：还有事情在进行就 wait for=screen，没有就 done。"

@@ -1,0 +1,16 @@
+/target
+
+# secrets
+.env
+*.key
+*.pem
+
+# working files of a local installation
+/settings.toml
+/prompts/
+/logs/
+/backup-*/
+*.jsonl
+*.log
+
+__pycache__/

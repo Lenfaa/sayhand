@@ -1,0 +1,71 @@
+{
+ "start": "inst1",
+ "states": {
+  "inst1": {
+   "image": "w_inst1.png",
+   "on": [],
+   "then": {
+    "to": "inst2",
+    "after_ms": 8000
+   }
+  },
+  "inst2": {
+   "image": "w_inst2.png",
+   "on": [],
+   "then": {
+    "to": "inst3",
+    "after_ms": 6000
+   }
+  },
+  "inst3": {
+   "image": "w_inst3.png",
+   "on": [],
+   "then": {
+    "to": "installed",
+    "after_ms": 6000
+   }
+  },
+  "installed": {
+   "image": "w_installed.png",
+   "on": [
+    {
+     "do": "click|double_click",
+     "box": [
+      1190,
+      700,
+      1290,
+      736
+     ],
+     "to": "app_start"
+    }
+   ]
+  },
+  "app_start": {
+   "image": "w_app_start.png",
+   "on": [],
+   "then": {
+    "to": "app_error",
+    "after_ms": 2500
+   }
+  },
+  "app_error": {
+   "image": "w_app_error.png",
+   "on": [
+    {
+     "do": "click|double_click",
+     "box": [
+      960,
+      600,
+      1090,
+      638
+     ],
+     "to": "app_ok"
+    }
+   ]
+  },
+  "app_ok": {
+   "image": "w_app_ok.png",
+   "on": []
+  }
+ }
+}

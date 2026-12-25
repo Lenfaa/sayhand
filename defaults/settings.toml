@@ -1,0 +1,98 @@
+# Read at startup. A missing key uses the default shown here; `sayhand restore` resets this file.
+# API keys do not belong here: set the variable named by key_env, or put it into a .env file next to this file.
+
+[model]
+provider = "openai"                # openai | deepseek | the name of a custom [provider.<name>]
+session = true                     # keep one conversation going; false: every request is self-contained
+quick = true                       # open apps through a text-only request, about 0.5 s faster
+max_parallel = 3                   # concurrent requests while the user is speaking
+hedge_ms = 2500                    # send a second request when one shows no activity for this long
+
+[provider.openai]
+auth = "api_key"                   # api_key | chatgpt: use a ChatGPT plan, after `sayhand login`
+model = "gpt-6.1-terra"
+effort = "none"                    # reasoning effort: none | low | medium | high, as far as the model supports it
+think = "medium"                   # effort for the first step when Live asks for planning; "none" disables it
+tier = "fast"                      # fast | default (half the price, about 1 s slower)
+small_height = 600                 # screenshot size: as many pixels as a 16:9 picture of this height; the model can request 1080. 0: always 1080
+keep_tokens = 32000                # drop old screenshots when the conversation exceeds this
+url = "https://api.openai.com/v1"
+key_env = "OPENAI_API_KEY"
+live = "gpt-live-1.2"              # always-on speech model; "": push to talk
+transcribe = "openai"              # speech to text for push to talk: openai | deepseek
+
+[provider.deepseek]
+model = "deepseek-flash"           # needs image input
+effort = "low"                     # none | low | high | max. Text-only requests always use none
+think = "high"                     # only with live
+small_height = 0                   # 0: the largest size DeepSeek does not scale down (1722x966 for 16:9)
+show_press = true                  # after a click without visible change, attach an enlarged crop of that spot
+halves = false                     # attach enlarged left and right halves to every request
+keep_tokens = 18000                # the whole conversation is sent every time, so keep it short
+url = "https://api.deepseek.com"
+key_env = "DEEPSEEK_API_KEY"
+live = ""                          # "gpt-live-1.2" works here too and needs an OpenAI key
+transcribe = "deepseek"
+
+# Custom provider: any name, unset keys come from `api`. Its prompts are created in prompts/<name>/.
+# [provider.cheap]
+# api = "openai"                   # protocol: openai | deepseek
+# model = "gpt-6-luna"
+# price = { input = 0.1, cached = 0.01, written = 0.125, output = 0.5 }   # USD per 1M tokens, for unknown models
+
+[live]                             # used when `live` is set
+watch = true                       # stream the screen to Live as well; false: audio only, USD 0.02 per minute less
+decide = "gpt-6-luna"              # decides whether to plan before the first step
+# how early it acts, see "How early it acts" in README.md
+gate = 0.6                         # speech counts as addressed to the assistant from this probability (0-1) on; lower: also reacts to other talk
+act_gate = 0.3                     # send the words with a screenshot at once when "a step can be done now" is at least this probable (0-1)
+ask_every_ms = 1000                # and whatever that probability is, at least this often while new words come in; 0: never, otherwise 500-60000
+pause_ms = 700                     # and after this long without a new word, 200-10000; once more 800 ms later
+
+[transcribe.openai]
+model = "gpt-transcribe"
+languages = ["zh", "en"]           # expected languages; []: detect
+keywords = []                      # names to spell correctly, e.g. ["DaVinci Resolve"]
+
+[transcribe.deepseek]
+usd_per_hour = 0.058               # for cost tracking only
+
+[mouse]
+size = 20                          # pointer overlay size in px at 100% scaling
+rest_s = 4.0                       # hide the overlay after this many idle seconds
+speed = "balanced"                 # deliberate | balanced | fast
+still_ms = 50                      # borrow the system pointer once the user has kept it still this long
+patience_ms = 2000                 # give up on a click after waiting this long for the pointer
+
+[screen]
+stop_button = true                 # task name and stop button at the top of the screen
+jpeg_quality = 85                  # 1-100
+fps = 30                           # local capture rate, 1-60
+quiet_ms = 150                     # the screen counts as settled after this long without change
+first_change_ms = 350              # wait this long for the first change after an action
+max_settle_ms = 1500               # take the screenshot after this long even if the screen keeps changing
+
+[session]
+ask_first = true                   # confirm irreversible steps (send, delete, pay)
+check_steps = 40                   # tell the model how long it has worked every n actions without user input; 0: never
+task_clear_s = 45                  # drop unnamed tasks after this many idle seconds
+wait_screen_s = 600                # look again after waiting this long for the screen to change
+away_s = 1800                      # disconnect after this many seconds without speech or input; 0: never
+
+[hotkeys]
+toggle  = "ctrl+alt+shift+f9"      # start / stop the session
+confirm = "ctrl+alt+shift+enter"   # confirm an irreversible step
+talk    = "f8"                     # push to talk, used without live. One key that types nothing, no modifiers
+
+[audio]
+microphone = ""                    # part of the device name; "": Windows default
+
+[budget]
+daily_usd = 0.0                    # stop at this estimated cost per day; 0: no limit
+total_usd = 0.0                    # stop at this estimated total cost; 0: no limit
+
+[log]
+dir = "logs"                       # run logs and costs.jsonl, relative to this file
+text = false                       # record speech and typed text in the log
+keep_days = 14                     # delete run logs older than this; 0: keep
+max_total_mb = 200                 # delete the oldest run logs beyond this total size; 0: no limit

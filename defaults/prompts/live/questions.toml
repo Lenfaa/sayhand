@@ -1,0 +1,11 @@
+# Questions Live answers about the latest transcript, as probabilities or choices. Keys are fixed.
+
+# addressed to the assistant?
+live_addressed = "The latest speech is a request or a question to the computer assistant, not talk between people or thinking aloud."
+# a step is clearly requested and can be done now?
+live_actionable = "The user has already clearly asked for a computer step that is safe to start now, even if the sentence is unfinished."
+# how to start: act, plan first, nothing to do
+live_how = "How the computer assistant should go about the user's latest request."
+live_direct = "the first step is obvious: do it straight away"
+live_think = "it takes finding out, comparing or planning before the first step"
+live_none = "nothing is asked of the assistant now"

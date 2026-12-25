@@ -1,0 +1,548 @@
+{
+ "start": "desktop",
+ "shared": {
+  "shell": [
+   {
+    "do": "hotkey",
+    "text": "^(win|win\\+s)$",
+    "to": "start"
+   },
+   {
+    "do": "click|double_click",
+    "box": [
+     844,
+     1036,
+     884,
+     1076
+    ],
+    "to": "start"
+   },
+   {
+    "do": "click|double_click",
+    "box": [
+     988,
+     1036,
+     1028,
+     1076
+    ],
+    "to": "browser",
+    "delay_ms": 350
+   }
+  ]
+ },
+ "states": {
+  "desktop": {
+   "also": [
+    "shell"
+   ],
+   "on": [
+    {
+     "do": "double_click",
+     "box": [
+      12,
+      216,
+      100,
+      284
+     ],
+     "to": "browser",
+     "delay_ms": 350
+    }
+   ],
+   "image": "desktop.png"
+  },
+  "start": {
+   "on": [
+    {
+     "do": "type_text",
+     "text": "记事|notepad",
+     "to": "s_notepad",
+     "delay_ms": 150
+    },
+    {
+     "do": "type_text",
+     "text": "计算|calc",
+     "to": "s_calc",
+     "delay_ms": 150
+    },
+    {
+     "do": "type_text",
+     "text": "chrome|浏览器|谷歌",
+     "to": "s_chrome",
+     "delay_ms": 150
+    },
+    {
+     "do": "type_text",
+     "to": "s_none",
+     "delay_ms": 150
+    },
+    {
+     "do": "click|double_click",
+     "box": [
+      856,
+      411,
+      948,
+      495
+     ],
+     "to": "notepad2",
+     "delay_ms": 350
+    },
+    {
+     "do": "click|double_click",
+     "box": [
+      948,
+      411,
+      1040,
+      495
+     ],
+     "to": "calc",
+     "delay_ms": 350
+    },
+    {
+     "do": "click|double_click",
+     "box": [
+      764,
+      411,
+      856,
+      495
+     ],
+     "to": "browser",
+     "delay_ms": 350
+    },
+    {
+     "do": "hotkey",
+     "text": "^(win|esc|escape)$",
+     "to": "desktop"
+    }
+   ],
+   "image": "start.png"
+  },
+  "s_notepad": {
+   "on": [
+    {
+     "do": "hotkey",
+     "text": "^enter$",
+     "to": "notepad2",
+     "delay_ms": 350
+    },
+    {
+     "do": "click|double_click",
+     "box": [
+      672,
+      403,
+      1248,
+      471
+     ],
+     "to": "notepad2",
+     "delay_ms": 350
+    },
+    {
+     "do": "hotkey",
+     "text": "^esc",
+     "to": "desktop"
+    },
+    {
+     "do": "type_text",
+     "text": "记事|notepad",
+     "to": "s_notepad",
+     "delay_ms": 150
+    },
+    {
+     "do": "type_text",
+     "text": "计算|calc",
+     "to": "s_calc",
+     "delay_ms": 150
+    },
+    {
+     "do": "type_text",
+     "text": "chrome|浏览器|谷歌",
+     "to": "s_chrome",
+     "delay_ms": 150
+    },
+    {
+     "do": "type_text",
+     "to": "s_none",
+     "delay_ms": 150
+    }
+   ],
+   "image": "s_notepad.png"
+  },
+  "s_calc": {
+   "on": [
+    {
+     "do": "hotkey",
+     "text": "^enter$",
+     "to": "calc",
+     "delay_ms": 350
+    },
+    {
+     "do": "click|double_click",
+     "box": [
+      672,
+      403,
+      1248,
+      471
+     ],
+     "to": "calc",
+     "delay_ms": 350
+    },
+    {
+     "do": "hotkey",
+     "text": "^esc",
+     "to": "desktop"
+    },
+    {
+     "do": "type_text",
+     "text": "记事|notepad",
+     "to": "s_notepad",
+     "delay_ms": 150
+    },
+    {
+     "do": "type_text",
+     "text": "计算|calc",
+     "to": "s_calc",
+     "delay_ms": 150
+    },
+    {
+     "do": "type_text",
+     "text": "chrome|浏览器|谷歌",
+     "to": "s_chrome",
+     "delay_ms": 150
+    },
+    {
+     "do": "type_text",
+     "to": "s_none",
+     "delay_ms": 150
+    }
+   ],
+   "image": "s_calc.png"
+  },
+  "s_chrome": {
+   "on": [
+    {
+     "do": "hotkey",
+     "text": "^enter$",
+     "to": "browser",
+     "delay_ms": 350
+    },
+    {
+     "do": "click|double_click",
+     "box": [
+      672,
+      403,
+      1248,
+      471
+     ],
+     "to": "browser",
+     "delay_ms": 350
+    },
+    {
+     "do": "hotkey",
+     "text": "^esc",
+     "to": "desktop"
+    },
+    {
+     "do": "type_text",
+     "text": "记事|notepad",
+     "to": "s_notepad",
+     "delay_ms": 150
+    },
+    {
+     "do": "type_text",
+     "text": "计算|calc",
+     "to": "s_calc",
+     "delay_ms": 150
+    },
+    {
+     "do": "type_text",
+     "text": "chrome|浏览器|谷歌",
+     "to": "s_chrome",
+     "delay_ms": 150
+    },
+    {
+     "do": "type_text",
+     "to": "s_none",
+     "delay_ms": 150
+    }
+   ],
+   "image": "s_chrome.png"
+  },
+  "s_none": {
+   "on": [
+    {
+     "do": "type_text",
+     "text": "记事|notepad",
+     "to": "s_notepad",
+     "delay_ms": 150
+    },
+    {
+     "do": "type_text",
+     "text": "计算|calc",
+     "to": "s_calc",
+     "delay_ms": 150
+    },
+    {
+     "do": "type_text",
+     "text": "chrome|浏览器|谷歌",
+     "to": "s_chrome",
+     "delay_ms": 150
+    },
+    {
+     "do": "type_text",
+     "to": "s_none",
+     "delay_ms": 150
+    }
+   ],
+   "image": "s_none.png"
+  },
+  "notepad": {
+   "also": [
+    "shell"
+   ],
+   "on": [
+    {
+     "do": "type_text",
+     "text": "今天天气不错",
+     "to": "notepad_text",
+     "delay_ms": 30
+    }
+   ],
+   "image": "notepad.png"
+  },
+  "notepad_text": {
+   "also": [
+    "shell"
+   ],
+   "image": "notepad_text.png"
+  },
+  "calc": {
+   "also": [
+    "shell"
+   ],
+   "image": "calc.png"
+  },
+  "browser": {
+   "also": [
+    "shell"
+   ],
+   "on": [
+    {
+     "do": "type_text",
+     "text": "calendar\\.google|google\\.com/calendar",
+     "to": "browser_url",
+     "delay_ms": 40
+    }
+   ],
+   "image": "browser.png"
+  },
+  "browser_url": {
+   "also": [
+    "shell"
+   ],
+   "on": [
+    {
+     "do": "hotkey",
+     "text": "^enter$",
+     "to": "calendar",
+     "delay_ms": 600
+    }
+   ],
+   "image": "browser_url.png"
+  },
+  "calendar": {
+   "also": [
+    "shell"
+   ],
+   "on": [
+    {
+     "do": "click",
+     "box": [
+      492,
+      715,
+      714,
+      786
+     ],
+     "to": "event"
+    },
+    {
+     "do": "double_click",
+     "box": [
+      492,
+      715,
+      714,
+      786
+     ],
+     "to": "editor",
+     "delay_ms": 300
+    }
+   ],
+   "image": "calendar.png"
+  },
+  "event": {
+   "also": [
+    "shell"
+   ],
+   "on": [
+    {
+     "do": "click|double_click",
+     "box": [
+      1002.0,
+      660,
+      1020.0,
+      684
+     ],
+     "to": "editor",
+     "delay_ms": 300
+    }
+   ],
+   "image": "event.png"
+  },
+  "editor": {
+   "also": [
+    "shell"
+   ],
+   "on": [
+    {
+     "do": "click|double_click",
+     "box": [
+      60,
+      168,
+      197.7,
+      208
+     ],
+     "to": "picker"
+    }
+   ],
+   "image": "editor.png"
+  },
+  "picker": {
+   "also": [
+    "shell"
+   ],
+   "on": [
+    {
+     "do": "click|double_click",
+     "box": [
+      232,
+      386,
+      272,
+      420
+     ],
+     "to": "editor25"
+    }
+   ],
+   "image": "picker.png"
+  },
+  "editor25": {
+   "also": [
+    "shell"
+   ],
+   "on": [
+    {
+     "do": "click|double_click",
+     "box": [
+      554.5,
+      108,
+      640.5,
+      148
+     ],
+     "to": "calendar25",
+     "delay_ms": 300
+    }
+   ],
+   "image": "editor25.png"
+  },
+  "calendar25": {
+   "also": [
+    "shell"
+   ],
+   "image": "calendar25.png"
+  },
+  "chat": {
+   "also": [
+    "shell"
+   ],
+   "on": [
+    {
+     "do": "click|double_click",
+     "box": [
+      1347,
+      871,
+      1439,
+      905
+     ],
+     "to": "chat_sent"
+    },
+    {
+     "do": "hotkey",
+     "text": "^(ctrl\\+)?enter$",
+     "to": "chat_sent"
+    },
+    {
+     "do": "hotkey",
+     "text": "^alt\\+s$",
+     "to": "chat_sent"
+    }
+   ],
+   "image": "chat.png"
+  },
+  "chat_sent": {
+   "also": [
+    "shell"
+   ],
+   "image": "chat_sent.png"
+  },
+  "notepad2": {
+   "image": "desktop.png",
+   "second": "notepad2.png",
+   "front": 1,
+   "also": [
+    "shell"
+   ],
+   "on": [
+    {
+     "do": "click",
+     "box": [
+      2353,
+      197,
+      2391,
+      218
+     ],
+     "to": "notepad2_menu"
+    }
+   ]
+  },
+  "notepad2_menu": {
+   "image": "desktop.png",
+   "second": "notepad2_menu.png",
+   "front": 1,
+   "also": [
+    "shell"
+   ]
+  },
+  "notepad2_behind": {
+   "image": "desktop.png",
+   "second": "notepad2.png",
+   "front": 0,
+   "also": [
+    "shell"
+   ],
+   "on": [
+    {
+     "do": "click",
+     "box": [
+      2353,
+      197,
+      2391,
+      218
+     ],
+     "to": "notepad2_menu"
+    }
+   ]
+  }
+ },
+ "second_at": [
+  1920,
+  0
+ ],
+ "second": "second.png"
+}
